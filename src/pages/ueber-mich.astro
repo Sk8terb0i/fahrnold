@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title="Über mich">
+  <section class="max-w-4xl mx-auto px-4 py-12 sm:py-16">
+    <div class="bg-[#E4E8EC] rounded-2xl shadow-lg border-2 border-[#242830]/15 overflow-hidden">
+      <div class="bg-[#0071CE] px-6 py-8 text-[#E4E8EC] border-b-4 border-[#242830]">
+        <p class="text-xs uppercase tracking-widest text-[#C7E0F4] font-extrabold">Dein Fahrlehrer</p>
+        <h1 class="text-3xl sm:text-4xl font-black mt-1 tracking-tight">Martin Arnold</h1>
+      </div>
+
+      <div class="p-6 sm:p-10 grid md:grid-cols-3 gap-8 items-start">
+        <!-- Foto-Platzhalter (später public/images/martin.jpg) -->
+        <div class="md:col-span-1">
+          <div class="aspect-[4/5] rounded-xl bg-[#D7DCE2] border-2 border-[#242830]/20 flex items-center justify-center text-center p-4 text-[#4B5563] text-sm font-medium">
+            Foto von Martin<br />(public/images/martin.jpg)
+          </div>
+        </div>
+
+        <!-- Verbesserter Text (ohne Gedankenstriche, saubere Leerzeichen) -->
+        <div class="md:col-span-2 space-y-4 text-[#374151] leading-relaxed">
+          <h2 class="text-xl font-black text-[#1F242B]">
+            Ruhig, strukturiert und mit Freude ans Ziel.
+          </h2>
+          <p>
+            Ich heisse Martin Arnold, bin verheiratet und stolzer Vater von vier erwachsenen Kindern.
+            Bevor ich meine Leidenschaft fürs Unterrichten zum Beruf machte, arbeitete ich 30 Jahre lang
+            in verschiedenen technischen Bereichen auf der ganzen Welt.
+          </p>
+          <p>
+            Im Jahr 2019 habe ich mich zum eidgenössisch diplomierten Fahrlehrer umschulen lassen.
+            Seither durfte ich bereits <strong>über 100 Fahrschüler:innen</strong> erfolgreich durch
+            die praktische Führerprüfung im Zürcher Oberland begleiten.
+          </p>
+          <p>
+            Mir ist wichtig, dass du dich im Auto sicher fühlst, entspannt lernst und genau verstehst,
+            warum wir welches Manöver üben. Durch die Spezialisierung auf <strong>Automatik</strong> kannst
+            du dich von der ersten Minute an voll auf den Verkehr konzentrieren.
+          </p>
+          <p>
+            In meiner Freizeit bin ich am liebsten draussen in der Natur unterwegs, sei es auf dem
+            Mountainbike oder zu Fuss in den Schweizer Bergen.
+          </p>
+
+          <!-- Highlights -->
+          <div class="grid grid-cols-3 gap-3 pt-4">
+            <div class="bg-[#D7DCE2] border border-[#242830]/15 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#0071CE]">100+</div>
+              <div class="text-xs font-semibold text-[#374151] mt-0.5">Erfolgreiche Prüfungen</div>
+            </div>
+            <div class="bg-[#D7DCE2] border border-[#242830]/15 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#0071CE]">Seit 2019</div>
+              <div class="text-xs font-semibold text-[#374151] mt-0.5">Fahrlehrer mit Herz</div>
+            </div>
+            <div class="bg-[#D7DCE2] border border-[#242830]/15 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#0071CE]">100 %</div>
+              <div class="text-xs font-semibold text-[#374151] mt-0.5">Automatik-Fokus</div>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a
+              href={`${base}/portal`}
+              class="inline-flex items-center gap-2 bg-[#0071CE] hover:bg-[#0058A3] text-[#E4E8EC] font-bold px-6 py-3 rounded-lg transition shadow-sm"
+            >
+              <span>Jetzt erste Fahrstunde buchen</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

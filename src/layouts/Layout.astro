@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Fahrschule Martin Arnold (FN Fahrnold) – Automatik-Fahrstunden im Zürcher Oberland.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const whatsappNumber = '41790000000'; // TODO: Martins echte Nummer eintragen
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  'Hoi Martin, ich habe eine Frage zu den Fahrstunden.'
+)}`;
+---
+
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Fahrschule Martin Arnold</title>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#C6CCD2] text-[#1F242B]">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-[#E4E8EC]/95 backdrop-blur border-b border-[#242830]/15 shadow-sm">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+        <!-- Logo -->
+        <a href={`${base}/`} class="flex items-center gap-2 font-bold text-lg sm:text-xl tracking-tight text-[#1F242B] shrink-0">
+          <span class="bg-[#0071CE] text-[#E4E8EC] px-2.5 py-1 rounded-md font-black italic">FN</span>
+          <span class="hidden xs:inline sm:inline">Fahrnold</span>
+        </a>
+
+        <!-- Menü -->
+        <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold">
+          <a href={`${base}/`} class="hover:text-[#0071CE] transition">Weg</a>
+          <a href={`${base}/ueber-mich`} class="hover:text-[#0071CE] transition">Über mich</a>
+          <a href={`${base}/kontakt`} class="hover:text-[#0071CE] transition">Kontakt</a>
+
+          <!-- WhatsApp Icon -->
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp schreiben"
+            title="WhatsApp schreiben"
+            class="p-2 rounded-lg text-[#1F242B] hover:bg-[#242830]/10 hover:text-[#0071CE] transition"
+          >
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true">
+              <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.339a9.96 9.96 0 0 0 4.925 1.298h.004c5.522 0 10.015-4.493 10.015-10.015A9.95 9.95 0 0 0 19.12 4.93 9.95 9.95 0 0 0 12.031 2zm5.829 14.132c-.246.693-1.434 1.326-1.992 1.409-.513.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.711-.633-3.012-1.301-4.979-4.334-5.13-4.535-.15-.201-1.224-1.628-1.224-3.106 0-1.477.774-2.203 1.049-2.504.275-.3.6-.375.8-.375.2 0 .4.002.575.011.185.009.433-.07.677.517.25.601.851 2.078.926 2.229.075.15.125.325.025.526-.1.2-.15.325-.3.5-.15.176-.315.392-.45.526-.15.15-.306.313-.131.613.175.3.778 1.284 1.671 2.08 1.148 1.023 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.876.95-1.176.2-.3.4-.25.675-.15.275.1 1.751.826 2.051.976.3.15.5.225.575.35.075.126.075.726-.171 1.419z" />
+            </svg>
+          </a>
+
+          <a
+            href={`${base}/portal`}
+            class="bg-[#0071CE] hover:bg-[#0058A3] text-[#E4E8EC] px-3 sm:px-4 py-2 rounded-lg font-bold transition shadow-sm shrink-0"
+          >
+            Login
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Seiteninhalt -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#242830] text-[#A8B2BE] py-8 mt-16 relative z-20">
+      <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <p>© {new Date().getFullYear()} Fahrschule Martin Arnold · Automatik im Zürcher Oberland</p>
+        <div class="flex gap-6">
+          <a href={`${base}/impressum`} class="hover:text-[#E4E8EC] transition">Impressum</a>
+          <a href={`${base}/datenschutz`} class="hover:text-[#E4E8EC] transition">Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

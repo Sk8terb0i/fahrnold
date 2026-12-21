@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const whatsappNumber = '41790000000'; // TODO: Martins echte Nummer eintragen
+const waGeneral = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  'Hoi Martin, ich habe eine Frage zu den Fahrstunden.'
+)}`;
+const waVku = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  'Hoi Martin, ich interessiere mich für den VKU (auf Anfrage). Wann wäre der nächste Termin?'
+)}`;
+
+// Wird in Phase 3 dynamisch aus Firebase geladen:
+const serviceAreas = [
+  'Wetzikon', 'Gossau', 'Grüningen', 'Bubikon', 'Wolfhausen',
+  'Hombrechtikon', 'Rüti', 'Wald', 'Dürnten', 'Hinwil', 'Aathal'
+];
+---
+
+<Layout title="Kontakt">
+  <section class="max-w-4xl mx-auto px-4 py-12 sm:py-16 space-y-8">
+    <div class="bg-[#E4E8EC] rounded-2xl shadow-lg border-2 border-[#242830]/15 p-6 sm:p-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-[#0071CE]">Direkter Draht</span>
+      <h1 class="text-3xl font-black text-[#1F242B] mt-1">Kontakt</h1>
+      <p class="text-[#374151] mt-2 leading-relaxed">
+        Am schnellsten erreichst du mich per WhatsApp. Während der Fahrstunden nehme ich keine Anrufe entgegen, melde mich aber so rasch wie möglich zurück.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-8">
+        <!-- WhatsApp Allgemein -->
+        <a
+          href={waGeneral}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col justify-between p-6 rounded-xl bg-[#0071CE] hover:bg-[#0058A3] text-[#E4E8EC] transition shadow-md"
+        >
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C7E0F4]">Am schnellsten</span>
+            <h2 class="text-xl font-black mt-1">WhatsApp schreiben</h2>
+            <p class="text-sm text-[#E4E8EC]/90 mt-1">Für Fragen zu Fahrstunden, Treffpunkten oder Terminen.</p>
+          </div>
+          <span class="mt-5 inline-block font-bold">Chat öffnen →</span>
+        </a>
+
+        <!-- VKU auf Anfrage -->
+        <a
+          href={waVku}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col justify-between p-6 rounded-xl bg-[#242830] hover:bg-[#1F242B] text-[#E4E8EC] transition shadow-md"
+        >
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#A8B2BE]">Nur auf Anfrage</span>
+            <h2 class="text-xl font-black mt-1">VKU anfragen</h2>
+            <p class="text-sm text-[#E4E8EC]/85 mt-1">Verkehrskundeunterricht (ab 2027 vor der Theorieprüfung).</p>
+          </div>
+          <span class="mt-5 inline-block font-bold text-[#E4E8EC]">VKU per WhatsApp anfragen →</span>
+        </a>
+      </div>
+
+      <!-- E-Mail -->
+      <div class="mt-6 p-5 rounded-xl bg-[#D7DCE2] border border-[#242830]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#4B5563]">E-Mail</p>
+          <p class="font-bold text-[#1F242B]">info@fahrschulemartinarnold.com</p>
+        </div>
+        <a
+          href="mailto:info@fahrschulemartinarnold.com"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0071CE] hover:underline"
+        >
+          <span>E-Mail senden</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Einzugsgebiet -->
+    <div class="bg-[#E4E8EC] rounded-2xl shadow-lg border-2 border-[#242830]/15 p-6 sm:p-10">
+      <h2 class="text-xl font-black text-[#1F242B]">Einzugsgebiet (Zürcher Oberland)</h2>
+      <p class="text-sm text-[#374151] mt-1">
+        Treffpunkte nach Vereinbarung, zum Beispiel am Bahnhof oder direkt bei dir zu Hause:
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        {serviceAreas.map((ort) => (
+          <span class="bg-[#242830] text-[#E4E8EC] font-semibold text-xs px-3 py-1.5 rounded">
+            {ort}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
